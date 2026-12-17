@@ -1,0 +1,12 @@
+[Unit]
+Description=Restrict Docker port 8080 to DMZ reverse proxy only
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c '/usr/sbin/iptables -C DOCKER-USER -i ens32 -p tcp -m conntrack --ctorigdstport 8080 ! -s 10.10.20.10 -j DROP 2>/dev/null || /usr/sbin/iptables -I DOCKER-USER 1 -i ens32 -p tcp -m conntrack --ctorigdstport 8080 ! -s 10.10.20.10 -j DROP'
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

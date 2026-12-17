@@ -1,0 +1,15 @@
+----
+type=PROCTITLE msg=audit(12/17/2026 13:52:16.820:400) : proctitle=tee -a /etc/ssh/sshd_config 
+type=PATH msg=audit(12/17/2026 13:52:16.820:400) : item=1 name=/etc/ssh/sshd_config inode=130462 dev=08:01 mode=file,644 ouid=root ogid=root rdev=00:00 nametype=NORMAL cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(12/17/2026 13:52:16.820:400) : item=0 name=/etc/ssh/ inode=130879 dev=08:01 mode=dir,755 ouid=root ogid=root rdev=00:00 nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(12/17/2026 13:52:16.820:400) : cwd=/home/thien 
+type=SYSCALL msg=audit(12/17/2026 13:52:16.820:400) : arch=x86_64 syscall=openat success=yes exit=3 a0=AT_FDCWD a1=0x7ffc35b037d5 a2=O_WRONLY|O_CREAT|O_APPEND a3=0x1b6 items=2 ppid=35514 pid=35515 auid=thien uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=pts1 ses=1 comm=tee exe=/usr/bin/tee subj=unconfined key=ssh_config_changes 
+----
+type=PROCTITLE msg=audit(12/17/2026 13:52:16.896:407) : proctitle=sed -i /^# audit-verification-marker$/d /etc/ssh/sshd_config 
+type=PATH msg=audit(12/17/2026 13:52:16.896:407) : item=4 name=/etc/ssh/sshd_config inode=131768 dev=08:01 mode=file,644 ouid=root ogid=root rdev=00:00 nametype=CREATE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(12/17/2026 13:52:16.896:407) : item=3 name=/etc/ssh/sshd_config inode=130462 dev=08:01 mode=file,644 ouid=root ogid=root rdev=00:00 nametype=DELETE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(12/17/2026 13:52:16.896:407) : item=2 name=/etc/ssh/sed8jAv5W inode=131768 dev=08:01 mode=file,644 ouid=root ogid=root rdev=00:00 nametype=DELETE cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(12/17/2026 13:52:16.896:407) : item=1 name=/etc/ssh/ inode=130879 dev=08:01 mode=dir,755 ouid=root ogid=root rdev=00:00 nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=PATH msg=audit(12/17/2026 13:52:16.896:407) : item=0 name=/etc/ssh/ inode=130879 dev=08:01 mode=dir,755 ouid=root ogid=root rdev=00:00 nametype=PARENT cap_fp=none cap_fi=none cap_fe=0 cap_fver=0 cap_frootid=0 
+type=CWD msg=audit(12/17/2026 13:52:16.896:407) : cwd=/home/thien 
+type=SYSCALL msg=audit(12/17/2026 13:52:16.896:407) : arch=x86_64 syscall=rename success=yes exit=0 a0=0x561fc9f9a460 a1=0x7ffee30847b4 a2=0x561aa805328a a3=0x7f66e8af5528 items=5 ppid=35517 pid=35518 auid=thien uid=root gid=root euid=root suid=root fsuid=root egid=root sgid=root fsgid=root tty=pts1 ses=1 comm=sed exe=/usr/bin/sed subj=unconfined key=ssh_config_changes 

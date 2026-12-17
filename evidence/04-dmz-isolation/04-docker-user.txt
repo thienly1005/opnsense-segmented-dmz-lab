@@ -1,0 +1,4 @@
+Chain DOCKER-USER (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 DROP       6    --  ens32  *      !10.10.20.10          0.0.0.0/0            ctorigdstport 8080
+ 1347  148K RETURN     0    --  *      *       0.0.0.0/0            0.0.0.0/0           

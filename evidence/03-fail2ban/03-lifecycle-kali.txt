@@ -1,0 +1,18 @@
+=== 1. BEFORE BAN ===
+Before ban HTTP: 200
+=== 2. BOTSEARCH 404 PROBES ===
+404 /wp-login.php
+404 /xmlrpc.php
+404 /phpmyadmin/
+404 /cgi-bin/test
+404 /roundcube/
+404 /admin.php
+404 /webmail/
+=== 3. DURING BAN (EXPECT REFUSED) ===
+*   Trying 192.168.206.30:443...
+* connect to 192.168.206.30 port 443 from 192.168.206.50 port 55222 failed: Connection refused
+* Failed to connect to 192.168.206.30:443 after 18 ms: Could not connect to server
+* closing connection #0
+curl: (7) Failed to connect to 192.168.206.30:443 after 18 ms: Could not connect to server
+=== 4. AFTER UNBAN ===
+After unban HTTP: 200

@@ -1,0 +1,4 @@
+-w /etc/passwd -p wa -k identity_changes
+-w /etc/shadow -p wa -k identity_changes
+-w /etc/sudoers -p wa -k privilege_escalation
+-w /etc/ssh/sshd_config -p wa -k ssh_config_changes

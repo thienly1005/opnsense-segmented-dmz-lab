@@ -1,0 +1,15 @@
+[DEFAULT]
+bantime = 3600
+findtime = 600
+maxretry = 5
+backend = systemd
+
+[sshd]
+enabled = true
+
+[nginx-botsearch]
+enabled = true
+backend = auto
+port = https
+logpath = /var/log/nginx/access.log
+maxretry = 5

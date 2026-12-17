@@ -1,0 +1,6 @@
+
+	chain f2b-nginx-botsearch {
+		ip saddr 192.168.206.50 counter packets 1 bytes 60 reject
+		counter packets 0 bytes 0 return
+	}
+-A f2b-nginx-botsearch -s 192.168.206.50/32 -j REJECT --reject-with icmp-port-unreachable

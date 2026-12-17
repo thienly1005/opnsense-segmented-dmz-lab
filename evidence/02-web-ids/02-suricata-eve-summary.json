@@ -1,0 +1,98 @@
+[
+  {
+    "time": "2026-12-17T13:31:56.147770+0000",
+    "sid": 2008538,
+    "prio": 2,
+    "sig": "ET SCAN Sqlmap SQL Injection Scan",
+    "src_ip": "10.10.20.10",
+    "xff": "192.168.206.50",
+    "url": "/search?q=1",
+    "ua": "sqlmap/1.10.12#stable (https://sqlmap.org)",
+    "mitre": [
+      "T1190"
+    ]
+  },
+  {
+    "time": "2026-12-17T13:31:56.365584+0000",
+    "sid": 2006446,
+    "prio": 1,
+    "sig": "ET WEB_SERVER Possible SQL Injection Attempt UNION SELECT in HTTP URI",
+    "src_ip": "10.10.20.10",
+    "xff": "192.168.206.50",
+    "url": "/search?q=1&SAjt=4805%20AND%201%3D1%20UNION%20ALL%20SELECT%201%2CNULL%2C%27%3Cscript%3Ealert%28%22XSS%22%29%3C%2Fscript%3E%27%2Ctable_name%20FROM%20information_schema.tables%20WHERE%202%3E1--%2F%2A%2A%2F%3B%20EXEC%20xp_cmdshell%28%27cat%20..%2F..%2F..%2Fetc%2Fpasswd%27%29%23",
+    "ua": "sqlmap/1.10.12#stable (https://sqlmap.org)",
+    "mitre": [
+      "T1190"
+    ]
+  },
+  {
+    "time": "2026-12-17T13:31:56.365584+0000",
+    "sid": 2009714,
+    "prio": 1,
+    "sig": "ET WEB_SERVER Script tag in URI Possible Cross Site Scripting Attempt",
+    "src_ip": "10.10.20.10",
+    "xff": "192.168.206.50",
+    "url": "/search?q=1&SAjt=4805%20AND%201%3D1%20UNION%20ALL%20SELECT%201%2CNULL%2C%27%3Cscript%3Ealert%28%22XSS%22%29%3C%2Fscript%3E%27%2Ctable_name%20FROM%20information_schema.tables%20WHERE%202%3E1--%2F%2A%2A%2F%3B%20EXEC%20xp_cmdshell%28%27cat%20..%2F..%2F..%2Fetc%2Fpasswd%27%29%23",
+    "ua": "sqlmap/1.10.12#stable (https://sqlmap.org)",
+    "mitre": null
+  },
+  {
+    "time": "2026-12-17T13:31:56.365584+0000",
+    "sid": 2009815,
+    "prio": 1,
+    "sig": "ET WEB_SERVER Attempt To Access MSSQL xp_cmdshell Stored Procedure Via URI",
+    "src_ip": "10.10.20.10",
+    "xff": "192.168.206.50",
+    "url": "/search?q=1&SAjt=4805%20AND%201%3D1%20UNION%20ALL%20SELECT%201%2CNULL%2C%27%3Cscript%3Ealert%28%22XSS%22%29%3C%2Fscript%3E%27%2Ctable_name%20FROM%20information_schema.tables%20WHERE%202%3E1--%2F%2A%2A%2F%3B%20EXEC%20xp_cmdshell%28%27cat%20..%2F..%2F..%2Fetc%2Fpasswd%27%29%23",
+    "ua": "sqlmap/1.10.12#stable (https://sqlmap.org)",
+    "mitre": null
+  },
+  {
+    "time": "2026-12-17T13:31:56.365584+0000",
+    "sid": 2017808,
+    "prio": 1,
+    "sig": "ET WEB_SERVER Possible MySQL SQLi Attempt Information Schema Access",
+    "src_ip": "10.10.20.10",
+    "xff": "192.168.206.50",
+    "url": "/search?q=1&SAjt=4805%20AND%201%3D1%20UNION%20ALL%20SELECT%201%2CNULL%2C%27%3Cscript%3Ealert%28%22XSS%22%29%3C%2Fscript%3E%27%2Ctable_name%20FROM%20information_schema.tables%20WHERE%202%3E1--%2F%2A%2A%2F%3B%20EXEC%20xp_cmdshell%28%27cat%20..%2F..%2F..%2Fetc%2Fpasswd%27%29%23",
+    "ua": "sqlmap/1.10.12#stable (https://sqlmap.org)",
+    "mitre": null
+  },
+  {
+    "time": "2026-12-17T13:31:56.365584+0000",
+    "sid": 2049400,
+    "prio": 2,
+    "sig": "ET WEB_SERVER /etc/passwd Detected in URI",
+    "src_ip": "10.10.20.10",
+    "xff": "192.168.206.50",
+    "url": "/search?q=1&SAjt=4805%20AND%201%3D1%20UNION%20ALL%20SELECT%201%2CNULL%2C%27%3Cscript%3Ealert%28%22XSS%22%29%3C%2Fscript%3E%27%2Ctable_name%20FROM%20information_schema.tables%20WHERE%202%3E1--%2F%2A%2A%2F%3B%20EXEC%20xp_cmdshell%28%27cat%20..%2F..%2F..%2Fetc%2Fpasswd%27%29%23",
+    "ua": "sqlmap/1.10.12#stable (https://sqlmap.org)",
+    "mitre": null
+  },
+  {
+    "time": "2026-12-17T13:31:58.427749+0000",
+    "sid": 2016935,
+    "prio": 1,
+    "sig": "ET WEB_SERVER SQL Injection Select Sleep Time Delay",
+    "src_ip": "10.10.20.10",
+    "xff": "192.168.206.50",
+    "url": "/search?q=1%29%3BSELECT%20PG_SLEEP%285%29--",
+    "ua": "sqlmap/1.10.12#stable (https://sqlmap.org)",
+    "mitre": [
+      "T1190"
+    ]
+  },
+  {
+    "time": "2026-12-17T13:31:58.544300+0000",
+    "sid": 2053479,
+    "prio": 1,
+    "sig": "ET WEB_SERVER Possible SQL Injection WAITFOR DELAY in HTTP URI",
+    "src_ip": "10.10.20.10",
+    "xff": "192.168.206.50",
+    "url": "/search?q=1%29%3BWAITFOR%20DELAY%20%270%3A0%3A5%27--",
+    "ua": "sqlmap/1.10.12#stable (https://sqlmap.org)",
+    "mitre": [
+      "T1190"
+    ]
+  }
+]

@@ -1,0 +1,12 @@
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), deny (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    10.10.99.100              
+8080/tcp                   ALLOW IN    10.10.20.10               
+514/udp                    ALLOW IN    10.10.30.1                
+514/udp                    ALLOW IN    10.10.20.10               
+

@@ -1,0 +1,27 @@
+# Raw firewall backups & secrets
+*-backup.xml
+OPNsense-FW-config-backup.xml
+*.key
+*.pem
+*.pfx
+*.p12
+.env
+.env.*
+!.env.example
+
+# VMware artifacts
+*.vmdk
+*.vmx
+*.vmxf
+*.vmsd
+*.vmsn
+*.vmem
+*.nvram
+*.lck/
+
+# OS / Editor / Python
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.vscode/

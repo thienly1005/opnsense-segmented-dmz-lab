@@ -1,0 +1,6 @@
+[35366 - Suricata-Main] 2026-12-17 13:58:50 Info: detect: 1 rule files processed. 19199 rules successfully loaded, 0 rules failed, 0
+[35366 - Suricata-Main] 2026-12-17 13:59:08 Notice: threads: Threads created -> W: 1 FM: 1 FR: 1   Engine started.
+[761 - Suricata-Main] 2026-12-17 19:00:17 Info: detect: 1 rule files processed. 19199 rules successfully loaded, 0 rules failed, 0
+[761 - Suricata-Main] 2026-12-17 19:00:37 Notice: threads: Threads created -> W: 1 FM: 1 FR: 1   Engine started.
+[1325 - Suricata-Main] 2026-12-17 12:28:43 Info: detect: 1 rule files processed. 19199 rules successfully loaded, 0 rules failed, 0
+[1325 - Suricata-Main] 2026-12-17 12:29:01 Notice: threads: Threads created -> W: 1 FM: 1 FR: 1   Engine started.
