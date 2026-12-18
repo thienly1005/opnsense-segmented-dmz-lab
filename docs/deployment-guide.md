@@ -238,7 +238,7 @@ Before disabling temporary Internet setup rules on OPNsense, confirm all package
 
 2. **Web Layer-7 IDS (Kali → LAN):**
    ```bash
-   sqlmap -u "[https://192.168.206.30/search?q=1](https://192.168.206.30/search?q=1)" --batch --level=1 --risk=1 --threads=1 --timeout=5 --retries=1
+   sqlmap -u https://192.168.206.30/search?q=1 --batch --level=1 --risk=1 --threads=1 --timeout=5 --retries=1
    ```
    Expected: Suricata alerts in `fast.log` and `eve.json` with `src_ip: "10.10.20.10"` and `xff: "192.168.206.50"`. Note that `evidence/02-web-ids/02-suricata-eve.json` in this repo is a 15-alert tail excerpt of the 42 alerts; deduplicated entries and MITRE `T1190` tags are recorded in `02-suricata-eve-summary.json`.
 
