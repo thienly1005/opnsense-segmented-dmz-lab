@@ -37,9 +37,9 @@ flowchart LR
 - **Suricata placed behind Nginx on `debian-lan` (`ens32`):** inspects **decrypted HTTP** traffic between DMZ and the Flask container without breaking TLS or deploying an extra IDS VM on a 16 GB RAM host.
 - **Client IP attribution via controlled `X-Forwarded-For`:** Nginx overwrites any client-supplied header using `proxy_set_header X-Forwarded-For $remote_addr;`, allowing Suricata EVE JSON alerts to record both the proxy relay (`src_ip: 10.10.20.10`) and original client (`xff: 192.168.206.50`).
 - **Tuned Suricata ruleset & RAM footprint:** reduced Emerging Threats Open rules to **`19,199` active rules** (`0` load errors) so `debian-lan` runs smoothly inside `925 MB` RAM (`668 MB` used, `257 MB` available; `Swap: 48/974 MB`).
-- **Docker bypass mitigation:** added a boot-time `DOCKER-USER` iptables rule (`docker-user-fw.service`, `Type=oneshot`) dropping `ens32` traffic to `ctorigdstport 8080` from any source other than `10.10.20.10`, because published Docker ports otherwise bypass UFW `INPUT` rules.
+- **Docker bypass mitigation:** added a boot-time `DOCKER-USER` iptables rule (`docker-user-fw.service`, `Type=oneshot`) dropping `ens32` traffic to `ctorigdstport 8080` from any source other than `10.10.20.10`, because published Docker ports otherwise bypass UFW `INPUT` rules (verified to drop unauthorized traffic and persist across `systemctl restart docker`).
 - **Isolated Rsyslog ruleset:** UDP 514 remote logs route through a dedicated `ruleset="remote_udp"` into `/var/log/remotelogs/%HOSTNAME%/%PROGRAMNAME%.log`, keeping `debian-lan` local logs inside `/var/log/syslog`.
-- **Unified UTC timeline:** all VMs were standardized on `Etc/UTC` prior to the primary correlation runs so Nmap, OPNsense `filterlog`, Nginx, Fail2Ban, Suricata, and Auditd timestamps align directly (legacy `+07:00` entries seen in historical log buffers, such as one line in `02-recon-nmap-log.png`, predate the timezone switch).
+- **Unified UTC timeline:** all VMs were standardized on `Etc/UTC` prior to the primary correlation runs (`2026-12-17 UTC`) and follow-up `DOCKER-USER` verification (`2026-12-18 UTC`) so Nmap, OPNsense `filterlog`, Nginx, Fail2Ban, Suricata, and Auditd timestamps align directly (legacy `+07:00` entries seen in historical log buffers, such as one line in `02-recon-nmap-log.png`, predate the timezone switch).
 
 ---
 
@@ -71,12 +71,12 @@ flowchart LR
 | **Password / Umask Policy** | `PASS_MAX_DAYS 90`, `MIN 1`, `UMASK 027` | `PASS_MAX_DAYS 90`, `MIN 1`, `UMASK 027` | [`login-defs-dmz.txt`](evidence/05-hardening/login-defs-dmz.txt), [`login-defs-lan.txt`](evidence/05-hardening/login-defs-lan.txt) |
 | **UFW (IPv4-only)** | `22/tcp` from `.99.100`; `443/tcp` from Any | `22/tcp` from `.99.100`; `8080/tcp` from `.20.10`; `514/udp` from `.30.1`, `.20.10` | [`dmz ufw`](configs/debian-dmz/ufw-status.txt), [`lan ufw`](configs/debian-lan/ufw-status.txt) |
 | **Fail2Ban Jails** | `sshd`, `nginx-botsearch` | `sshd` (`maxretry=3`) | [`dmz jail`](configs/debian-dmz/fail2ban-jail.local), [`lan jail`](configs/debian-lan/fail2ban-jail.local) |
-| **Docker / Container** | N/A | `Flask 3.1.3`, `DOCKER-USER` rule active | [`04-docker-user.txt`](evidence/04-dmz-isolation/04-docker-user.txt) |
+| **Docker / Container** | N/A | `Flask 3.1.3`, `DOCKER-USER` drop & restart-persistence verified | [`04-docker-user.txt`](evidence/04-dmz-isolation/04-docker-user.txt) |
 | **Auditd** | Loaded (`hardening.rules`) | Loaded + verified live trigger | [`04-audit-triggered.log`](evidence/04-dmz-isolation/04-audit-triggered.log) |
 
 ![Lynis Audit, Suricata Startup, and Memory Usage](docs/images/06-lynis-audit.png)
 
-*(Notes: Only post-hardening raw Lynis reports are stored in `evidence/05-hardening/`; initial pre-hardening baseline files were not preserved. On `debian-lan`, `sysctl-hardening.conf` sets `ip_forward = 0`, but Docker enables IPv4 forwarding at runtime for container networking, so `net.ipv4.conf.all.forwarding` appearing as `[DIFFERENT]` in `lynis-lan.txt` is an intentional exception.)*
+*(Notes: Screenshot `06` captures the unfiltered `suricata.log` tail—including legacy runs `[35366]` and `[761]`—prior to trimming `evidence/05-hardening/suricata-startup.txt` down to UTC run `[1325]`. Only post-hardening raw Lynis reports are stored in `evidence/05-hardening/`; initial pre-hardening baseline files were not preserved. On `debian-lan`, `sysctl-hardening.conf` sets `ip_forward = 0`, but Docker enables IPv4 forwarding at runtime for container networking, so `net.ipv4.conf.all.forwarding` appearing as `[DIFFERENT]` in `lynis-lan.txt` is an intentional exception.)*
 
 ---
 
@@ -115,10 +115,11 @@ flowchart LR
 
 ---
 
-### 4. DMZ Isolation & Auditd Trigger Validation
+### 4. DMZ Isolation, `DOCKER-USER` Enforcement & Auditd Trigger Validation
 
 - **Unauthorized traffic test (from `debian-dmz`):** `10.10.30.10:22`, `10.10.99.1:443`, `10.10.99.100:22`, and `8.8.8.8:443` all returned **`BLOCKED`**, while control traffic to `10.10.30.10:8080` returned **`HTTP 200`**.
 - **OPNsense `filterlog` & Auditd (`debian-lan`):** TCP blocks match rule UUID `44d78bbe-7d34-49a3-b6f6-b4d5561ad806`. Modifying and reverting a harmless comment on `/etc/ssh/sshd_config` triggered live Auditd events (`comm=tee`, `comm=sed`) preserving **`auid=thien uid=root`** (`key=ssh_config_changes`, `13:52:16 UTC`).
+- **Docker `DOCKER-USER` enforcement (`debian-lan`, `2026-12-18 UTC`):** an unauthorized probe from the OPNsense LAN interface (`10.10.30.1`, `nc -zv -w 3 10.10.30.10 8080`) returned `Operation timed out`, incrementing the `DROP` counter to **`2` packets / `120` bytes** (`ens32`, `!10.10.20.10`, `ctorigdstport 8080`). Both the rule and its counters survived `sudo systemctl restart docker`.
 
 ![DMZ Isolation, OPNsense Blocks, and Auditd Trigger](docs/images/05-dmz-isolation.png)
 
@@ -182,11 +183,11 @@ input(type="imudp" port="514" ruleset="remote_udp")
 
 - **Scope vs. full Zero-Trust:** This lab implements network segmentation, default-deny firewalling, and least-privilege ports (*zero-trust principles*). It does not include identity-aware proxies, mTLS between DMZ and LAN, or SSO.
 - **OPNsense management access:** **SSH** (key-only, user `thien`, `admins` group) is explicitly bound to the `MGMT` interface (`opt2`, `10.10.99.1`), with root login and password authentication disabled. The **Web UI** (`<webgui><interfaces /></webgui>`) remains at its default interface binding rather than bound solely to `MGMT`; access is restricted to `10.10.99.100` via firewall policy, and the LAN anti-lockout rule (`noantilockout=1`) is disabled (`configs/opnsense/config-sanitized.xml`).
-- **Detection-only IDS & unencrypted syslog:** Suricata runs in IDS mode (not inline IPS), and UDP 514 syslog has no TLS or authentication. Production deployments would use TLS syslog or a SIEM agent.
-- **Docker `DOCKER-USER` & container hardening:** `04-docker-user.txt` confirms the `DROP` rule is active (`0` unauthorized drops, `1347` packets / `148K` returned from permitted traffic), but neither a blocked-source probe nor persistence across `systemctl restart docker` was recorded in this export. The lab Flask container runs using the built-in development server with an intentionally unescaped `/search` endpoint strictly for IDS testing.
-- **Reproducibility & logging export gaps:** the `debian-dmz` Rsyslog client forwarding config (e.g., `rsyslog-client.conf`) and an end-to-end verification log confirming both OPNsense and DMZ delivery into `/var/log/remotelogs/` are not yet included in this repository.
-- **Self-signed TLS certificate:** generated for `IP:192.168.206.30` (1-year validity); browsers/clients require `-k` or manual trust.
-- **Configuration workflow:** configs were exported from isolated VMs via `scp` and sanitized offline before committing (to avoid placing Git credentials or root SSH access on DMZ/LAN hosts). In production, configuration management would flow Git → servers via Ansible/IaC with automated encrypted firewall backups.
+- **Detection-only IDS, Suricata profile & unencrypted syslog:** Suricata runs in IDS mode (not inline IPS). `sudo suricata --dump-config | grep -i profile` shows both `detect.profile = medium` and `detect-engine.0.profile = low` configured in `suricata.yaml` (loads cleanly with `19,199` rules and `0` errors). UDP 514 syslog has no TLS or authentication; production deployments would use TLS syslog or a SIEM agent.
+- **Docker `DOCKER-USER` & container hardening:** `04-docker-user.txt` confirms the boot-time `DROP` rule (`docker-user-fw.service`, `Type=oneshot`) blocked an unauthorized probe from `10.10.30.1` (OPNsense shell, `nc -zv -w 3 10.10.30.10 8080`, `Operation timed out`, **`2` packets / `120` bytes dropped**) and remained intact with its counters after `sudo systemctl restart docker` (`2026-12-18 UTC`). The lab Flask container runs using the built-in development server with an intentionally unescaped `/search` endpoint strictly for IDS testing.
+- **Reproducibility & logging export gaps:** The `debian-dmz` Rsyslog client forwarding config (e.g., `rsyslog-client.conf`) and an end-to-end verification log confirming both OPNsense and DMZ delivery into `/var/log/remotelogs/` are not yet included in this repository.
+- **Self-signed TLS certificate:** Generated for `IP:192.168.206.30` (1-year validity); browsers/clients require `-k` or manual trust.
+- **Configuration workflow:** Configs were exported from isolated VMs via `scp` and sanitized offline before committing (to avoid placing Git credentials or root SSH access on DMZ/LAN hosts). In production, configuration management would flow Git → servers via Ansible/IaC with automated encrypted firewall backups.
 
 ## License
 
